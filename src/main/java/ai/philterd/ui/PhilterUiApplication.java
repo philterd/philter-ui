@@ -15,7 +15,6 @@
  */
 package ai.philterd.ui;
 
-import com.vaadin.flow.component.dependency.NpmPackage;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.theme.Theme;
@@ -28,9 +27,6 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
 // Vaadin 25 loads all Lumo modules automatically except the utility classes, which the dashboard's
 // views use, so load the utility stylesheet explicitly.
 @StyleSheet(Lumo.UTILITY_STYLESHEET)
-// Override the react-router version that Vaadin's React integration pulls in transitively. The
-// platform-bundled version has open security advisories; pin a patched release.
-@NpmPackage(value = "react-router", version = "7.18.2")
 // Philter is the user store, so no default in-memory user with a generated password.
 @SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 public class PhilterUiApplication implements AppShellConfigurator {
